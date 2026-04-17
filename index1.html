@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naveen S Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: white;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin: 10px 0;
+}
+
+/* PROFILE */
+.profile-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #38bdf8;
+    margin-bottom: 10px;
+}
+
+.typing {
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+/* SECTION */
+.section {
+    padding: 35px 8%;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.6s ease;
+}
+
+.section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section h2 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 15px;
+    backdrop-filter: blur(8px);
+    transition: 0.3s;
+    font-size: 0.95rem;
+}
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 15px rgba(56,189,248,0.3);
+}
+
+/* SKILLS */
+.skills span {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin: 4px;
+    font-size: 0.85rem;
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+    padding-bottom: 30px;
+}
+a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <img src="profile.jpg" class="profile-img">
+    <h1>Naveen S</h1>
+    <p>I am a <span class="typing"></span></p>
+</section>
+
+<!-- ABOUT -->
+<section class="section">
+    <h2>About Me</h2>
+    <p>
+        I am Naveen S from Bengaluru, an Information Science graduate with a CGPA of 8.16.
+        I specialize in UI/UX design and frontend development, creating intuitive and user-friendly interfaces.
+    </p>
+    <p>
+        I have hands-on experience through internships and projects, focusing on user-centered design,
+        wireframing, and building responsive web and mobile applications.
+    </p>
+</section>
+
+<!-- EDUCATION -->
+<section class="section">
+    <h2>Education</h2>
+    <div class="grid">
+        <div class="card">
+            <b>B.E Information Science</b><br>
+            T John Institute of Technology<br>
+            CGPA: 8.16 (2025)
+        </div>
+        <div class="card">
+            <b>PUC</b><br>
+            SSMRV College<br>
+            78% (2021)
+        </div>
+        <div class="card">
+            <b>SSLC</b><br>
+            St Joseph School<br>
+            77% (2019)
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section">
+    <h2>Experience</h2>
+    <div class="grid">
+
+        <div class="card">
+            <b>TechCiti Software Consulting</b><br>
+            Internship (2023)<br>
+            • Developed frontend interfaces<br>
+            • Worked on APIs and database integration<br>
+            • Improved UI performance
+        </div>
+
+        <div class="card">
+            <b>Loginware Softtec</b><br>
+            Internship (2024)<br>
+            • Designed mobile UI screens<br>
+            • Collaborated with design teams<br>
+            • Improved user experience
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section">
+    <h2>Projects</h2>
+    <div class="grid">
+
+        <div class="card">
+            <b>InciSafe Manager</b><br>
+            • UI/UX design for safety app<br>
+            • Wireframing and prototyping<br>
+            • User-friendly interface design
+        </div>
+
+        <div class="card">
+            <b>Amazon Automation Bot</b><br>
+            • Designed UI workflows<br>
+            • Automated user actions<br>
+            • Improved usability
+        </div>
+
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section">
+    <h2>Skills</h2>
+    <div class="skills">
+        <span>UI/UX Design</span>
+        <span>Figma</span>
+        <span>Wireframing</span>
+        <span>Prototyping</span>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>Responsive Design</span>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact">
+    <h2>Contact</h2>
+    <p>Email: naveens1753@gmail.com</p>
+    <p>
+        <a href="https://www.linkedin.com/in/naveen-s-4185a4254">LinkedIn</a> |
+        <a href="https://github.com/Naveens20033">GitHub</a>
+    </p>
+</section>
+
+<script>
+const textArray = ["UI/UX Designer", "Frontend Developer", "Figma Designer"];
+let i = 0, j = 0, current = "", isDeleting = false;
+
+function type() {
+    let el = document.querySelector(".typing");
+
+    if (i < textArray.length) {
+        if (!isDeleting && j <= textArray[i].length) {
+            current = textArray[i].substring(0, j++);
+        } else if (isDeleting && j >= 0) {
+            current = textArray[i].substring(0, j--);
+        }
+
+        el.innerHTML = current;
+
+        if (j === textArray[i].length) isDeleting = true;
+        if (j === 0 && isDeleting) {
+            isDeleting = false;
+            i++;
+        }
+    } else {
+        i = 0;
+    }
+
+    setTimeout(type, isDeleting ? 50 : 100);
+}
+type();
+
+const sections = document.querySelectorAll(".section");
+
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        const pos = sec.getBoundingClientRect().top;
+        if (pos < window.innerHeight - 100) {
+            sec.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
